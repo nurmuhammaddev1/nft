@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NFT Marketplace | Discover Digital Art</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: {
+              base: '#1a1a1a',
+              surface: '#252525',
+              card: '#2b2b2b',
+              hover: '#353535'
+            },
+            purple: {
+              primary: '#9f5af0',
+              hover: '#8b4fe0'
+            }
+          },
+          fontFamily: {
+            sans: ['Work Sans', 'sans-serif'],
+            mono: ['Space Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    body { 
+      background: #1a1a1a; 
+      color: #ffffff; 
+      font-family: 'Work Sans', sans-serif;
+    }
+    .stat-number { font-family: 'Space Mono', monospace; }
+    .collection-preview { 
+      aspect-ratio: 1; 
+      object-fit: cover; 
+      border-radius: 12px;
+      transition: transform 0.3s ease;
+    }
+    .collection-card:hover .collection-preview {
+      transform: scale(1.05);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #9f5af0 0%, #ff6b9d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .btn-primary {
+      background: #9f5af0;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: #8b4fe0;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(159, 90, 240, 0.4);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    .creator-card {
+      background: #2b2b2b;
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+    .creator-card:hover {
+      background: #353535;
+      transform: translateY(-3px);
+    }
+    .creator-rank {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 28px;
+      height: 28px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .preview-item {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .item-count {
+      background: #9f5af0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    @media (max-width: 768px) {
+      .preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-base/95 backdrop-blur-md border-b border-dark-hover">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center gap-2">
+          <i data-lucide="gallery-vertical" class="w-6 h-6 text-purple-primary"></i>
+          <span class="text-xl font-bold font-mono">NFT Marketplace</span>
+        </div>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#marketplace" class="text-gray-300 hover:text-white font-medium transition-colors">Marketplace</a>
+          <a href="#rankings" class="text-gray-300 hover:text-white font-medium transition-colors">Rankings</a>
+          <a href="#wallet" class="text-gray-300 hover:text-white font-medium transition-colors">Connect a wallet</a>
+        </div>
+        
+        <!-- Sign Up Button -->
+        <button class="btn-primary flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="space-y-8">
+          <div class="space-y-4">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+              Discover Digital Art & Collect NFTs
+            </h1>
+            <p class="text-lg text-gray-400 max-w-lg">
+              NFT Marketplace UI Created With Anima For Figma. Collect, Buy And Sell Art From More Than 20k NFT Artists.
+            </p>
+          </div>
+          
+          <button class="btn-primary flex items-center gap-2 px-8 py-4 rounded-xl font-semibold text-white shadow-lg">
+            <i data-lucide="rocket" class="w-5 h-5"></i>
+            <span>Get Started</span>
+          </button>
+          
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-6">
+            <div>
+              <div class="stat-number text-3xl font-bold text-white">240k+</div>
+              <div class="text-gray-400 mt-1">Total Sale</div>
+            </div>
+            <div>
+              <div class="stat-number text-3xl font-bold text-white">100k+</div>
+              <div class="text-gray-400 mt-1">Auctions</div>
+            </div>
+            <div>
+              <div class="stat-number text-3xl font-bold text-white">240k+</div>
+              <div class="text-gray-400 mt-1">Artists</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right: Featured NFT -->
+        <div class="relative">
+          <div class="card-hover rounded-2xl overflow-hidden bg-dark-card">
+            <div class="relative aspect-[4/3]">
+              <img 
+                src="./Снимок экрана 2026-04-24 113934.png" 
+                alt="Space Walking" 
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-5">
+              <h3 class="text-xl font-bold mb-2">Space Walking</h3>
+              <div class="flex items-center gap-2">
+                <img src="./2.jpg" alt="Animakid" class="w-6 h-6 rounded-full">
+                <span class="text-gray-400 text-sm">Animakid</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Collection Section -->
+  <section id="marketplace" class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-10">
+        <h2 class="text-3xl font-bold mb-2">Trending Collection</h2>
+        <p class="text-gray-400">Checkout Our Weekly Updated Trending Collection.</p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-6" id="collections-grid">
+        <!-- Collections rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Creators Section -->
+  <section id="rankings" class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center justify-between mb-10">
+        <div>
+          <h2 class="text-3xl font-bold mb-2">Top Creators</h2>
+          <p class="text-gray-400">Checkout Top Rated Creators On The NFT Marketplace</p>
+        </div>
+        <button class="btn-primary border-2 border-purple-primary px-6 py-3 rounded-xl font-semibold text-white flex items-center gap-2 hover:bg-transparent">
+          <i data-lucide="trophy" class="w-5 h-5"></i>
+          <span>View Rankings</span>
+        </button>
+      </div>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4" id="creators-grid">
+        <!-- Creators rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- NFT Card Showcase -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-purple-900/20 to-dark-base">
+    <div class="max-w-7xl mx-auto">
+      <div class="card-hover rounded-3xl overflow-hidden bg-dark-card relative">
+        <!-- Price Tags -->
+        <div class="absolute top-4 left-4 right-4 flex gap-4 z-10">
+          <div class="flex-1 bg-dark-surface/90 backdrop-blur rounded-xl p-3">
+            <div class="text-xs text-gray-400 mb-1">Price</div>
+            <div class="font-bold">1.63 ETH</div>
+          </div>
+          <div class="flex-1 bg-dark-surface/90 backdrop-blur rounded-xl p-3">
+            <div class="text-xs text-gray-400 mb-1">Highest Bid</div>
+            <div class="font-bold">0.33 wETH</div>
+          </div>
+        </div>
+        
+        <!-- Main Image -->
+        <div class="pt-24 pb-8 px-8">
+          <img 
+            src="./3.jpg" 
+            alt="Magic Mushrooms" 
+            class="w-full h-[500px] object-cover rounded-2xl"
+          />
+        </div>
+        
+        <!-- Info -->
+        <div class="px-8 pb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <img src="./4.jpg" alt="Shroomie" class="w-8 h-8 rounded-full">
+              <span class="font-medium">Shroomie</span>
+            </div>
+            <h3 class="text-4xl font-bold mb-4">Magic Mashrooms</h3>
+            <button class="btn-primary px-6 py-3 rounded-xl font-semibold text-white flex items-center gap-2">
+              <i data-lucide="eye" class="w-5 h-5"></i>
+              <span>See NFT</span>
+            </button>
+          </div>
+          
+          <!-- Countdown Timer -->
+          <div class="bg-dark-surface rounded-2xl p-6">
+            <div class="text-sm text-gray-400 mb-3">Auction ends in:</div>
+            <div class="flex items-center gap-3">
+              <div class="text-center">
+                <div id="hours" class="stat-number text-4xl font-bold">59</div>
+                <div class="text-xs text-gray-400 mt-1">Hours</div>
+              </div>
+              <span class="text-2xl font-bold">:</span>
+              <div class="text-center">
+                <div id="minutes" class="stat-number text-4xl font-bold">59</div>
+                <div class="text-xs text-gray-400 mt-1">Minutes</div>
+              </div>
+              <span class="text-2xl font-bold">:</span>
+              <div class="text-center">
+                <div id="seconds" class="stat-number text-4xl font-bold">59</div>
+                <div class="text-xs text-gray-400 mt-1">Seconds</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="card-hover rounded-3xl bg-dark-card p-8 md:p-12">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="rounded-2xl overflow-hidden">
+            <img 
+              src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?w=600&auto=format&fit=crop&q=80" 
+              alt="Astronaut" 
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-3xl font-bold mb-3">Join Our Weekly Digest</h2>
+              <p class="text-gray-400">Get Exclusive Promotions & Updates Straight To Your Inbox.</p>
+            </div>
+            <div class="flex gap-0">
+              <input 
+                type="email" 
+                id="newsletter-email"
+                placeholder="Enter your email here" 
+                class="flex-1 px-6 py-4 rounded-l-xl bg-white text-dark-base border-none focus:outline-none focus:ring-2 focus:ring-purple-primary"
+              />
+              <button id="subscribe-btn" class="btn-primary px-8 py-4 rounded-r-xl font-semibold text-white flex items-center gap-2">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+                <span>Subscribe</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-dark-hover py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <i data-lucide="gallery-vertical" class="w-6 h-6 text-purple-primary"></i>
+            <span class="text-xl font-bold font-mono">NFT Marketplace</span>
+          </div>
+          <p class="text-gray-400 mb-4">NFT marketplace UI created with Anima for Figma.</p>
+          <div class="text-sm text-gray-400 mb-4">Join our community</div>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-lg bg-dark-surface flex items-center justify-center hover:bg-dark-hover transition-colors">
+              <i data-lucide="message-square" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-dark-surface flex items-center justify-center hover:bg-dark-hover transition-colors">
+              <i data-lucide="youtube" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-dark-surface flex items-center justify-center hover:bg-dark-hover transition-colors">
+              <i data-lucide="twitter" class="w-5 h-5"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-dark-surface flex items-center justify-center hover:bg-dark-hover transition-colors">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Explore Links -->
+        <div>
+          <h4 class="font-bold text-lg mb-4">Explore</h4>
+          <ul class="space-y-3 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Marketplace</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Rankings</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Connect a wallet</a></li>
+          </ul>
+        </div>
+        
+        <!-- Newsletter -->
+        <div>
+          <h4 class="font-bold text-lg mb-4">Join Our Weekly Digest</h4>
+          <p class="text-gray-400 mb-4">Get exclusive promotions & updates straight to your inbox.</p>
+          <div class="flex gap-0">
+            <input 
+              type="email" 
+              id="footer-email"
+              placeholder="Enter your email here" 
+              class="flex-1 px-4 py-3 rounded-l-xl bg-white text-dark-base text-sm border-none focus:outline-none"
+            />
+            <button id="footer-subscribe" class="btn-primary px-6 py-3 rounded-r-xl font-semibold text-white text-sm">
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-dark-hover pt-6 text-sm text-gray-400">
+        © NFT Market. Use this template freely.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-5 h-5"></i>
+    <span id="toast-message">Success!</span>
+  </div>
+
+  <script>
+    // ===== DATA =====
+    const collections = [
+      {
+        id: 1,
+        name: 'DSGN Animals',
+        creator: 'MrFox',
+        creatorAvatar: 'https://i.pravatar.cc/150?img=6',
+        mainImage: 'https://images.unsplash.com/photo-1664575602278-3c50b3cd05f1?w=600&auto=format&fit=crop&q=80',
+        previews: [
+          'https://images.unsplash.com/photo-1664575602169-50daf9241ea9?w=200&auto=format&fit=crop&q=60',
+          'https://images.unsplash.com/photo-1664575602278-3c50b3cd05f1?w=200&auto=format&fit=crop&q=60'
+        ],
+        items: 1025
+      },
+      {
+        id: 2,
+        name: 'Magic Mushrooms',
+        creator: 'Shroomie',
+        creatorAvatar: 'https://i.pravatar.cc/150?img=7',
+        mainImage: 'https://images.unsplash.com/photo-1664575602944-50111743490c?w=600&auto=format&fit=crop&q=80',
+        previews: [
+          'https://images.unsplash.com/photo-1664575602442-50b5831dd178?w=200&auto=format&fit=crop&q=60',
+          'https://images.unsplash.com/photo-1664575602944-50111743490c?w=200&auto=format&fit=crop&q=60'
+        ],
+        items: 1025
+      },
+      {
+        id: 3,
+        name: 'Disco Machines',
+        creator: 'BeKind2Robots',
+        creatorAvatar: 'https://i.pravatar.cc/150?img=8',
+        mainImage: 'https://images.unsplash.com/photo-1664575602654-d2c87b819f97?w=600&auto=format&fit=crop&q=80',
+        previews: [
+          'https://images.unsplash.com/photo-1664575602442-50b5831dd178?w=200&auto=format&fit=crop&q=60',
+          'https://images.unsplash.com/photo-1664575602654-d2c87b819f97?w=200&auto=format&fit=crop&q=60'
+        ],
+        items: 1025
+      }
+    ];
+
+    const creators = [
+      { name: 'Keepitreal', avatar: 'https://i.pravatar.cc/150?img=1', sales: '34.53' },
+      { name: 'DigiLab', avatar: 'https://i.pravatar.cc/150?img=2', sales: '34.53' },
+      { name: 'GravityOne', avatar: 'https://i.pravatar.cc/150?img=3', sales: '34.53' },
+      { name: 'Juannie', avatar: 'https://i.pravatar.cc/150?img=4', sales: '34.53' },
+      { name: 'BlueWhale', avatar: 'https://i.pravatar.cc/150?img=5', sales: '34.53' },
+      { name: 'Mr Fox', avatar: 'https://i.pravatar.cc/150?img=6', sales: '34.53' },
+      { name: 'Shroomie', avatar: 'https://i.pravatar.cc/150?img=7', sales: '34.53' },
+      { name: 'Robotica', avatar: 'https://i.pravatar.cc/150?img=8', sales: '34.53' },
+      { name: 'RustyRobot', avatar: 'https://i.pravatar.cc/150?img=9', sales: '34.53' },
+      { name: 'Animakid', avatar: 'https://i.pravatar.cc/150?img=11', sales: '34.53' },
+      { name: 'Dotgu', avatar: 'https://i.pravatar.cc/150?img=10', sales: '34.53' },
+      { name: 'Ghiblier', avatar: 'https://i.pravatar.cc/150?img=12', sales: '34.53' }
+    ];
+
+    // ===== FUNCTIONS =====
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function renderCollections() {
+      const grid = document.getElementById('collections-grid');
+      grid.innerHTML = collections.map(col => `
+        <div class="collection-card card-hover rounded-2xl bg-dark-card overflow-hidden cursor-pointer" onclick="showCollection(${col.id})">
+          <div class="p-4">
+            <img src="${col.mainImage}" alt="${col.name}" class="w-full aspect-[4/3] object-cover rounded-xl">
+          </div>
+          <div class="px-4 pb-4">
+            <div class="preview-grid">
+              ${col.previews.map(preview => `
+                <div class="preview-item">
+                  <img src="${preview}" alt="Preview">
+                </div>
+              `).join('')}
+              <div class="item-count">
+                ${col.items}+
+              </div>
+            </div>
+            <h3 class="font-bold text-lg mt-4 mb-1">${col.name}</h3>
+            <div class="flex items-center gap-2 text-sm text-gray-400">
+              <img src="${col.creatorAvatar}" alt="${col.creator}" class="w-5 h-5 rounded-full">
+              <span>${col.creator}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCreators() {
+      const grid = document.getElementById('creators-grid');
+      grid.innerHTML = creators.map((creator, index) => `
+        <div class="creator-card p-4 text-center cursor-pointer" onclick="showCreator('${creator.name}')">
+          <div class="relative inline-block mb-3">
+            <img src="${creator.avatar}" alt="${creator.name}" class="w-20 h-20 rounded-full object-cover">
+            <div class="creator-rank">${index + 1}</div>
+          </div>
+          <h4 class="font-bold mb-1">${creator.name}</h4>
+          <div class="text-sm text-gray-400">Total Sales: <span class="text-white font-mono">${creator.sales} ETH</span></div>
+        </div>
+      `).join('');
+    }
+
+    function showCollection(id) {
+      const col = collections.find(c => c.id === id);
+      showToast(`Viewing ${col.name} collection`);
+    }
+
+    function showCreator(name) {
+      showToast(`Viewing ${name}'s profile`);
+    }
+
+    function initCountdown() {
+      let hours = 59, minutes = 59, seconds = 59;
+      
+      setInterval(() => {
+        if (seconds > 0) {
+          seconds--;
+        } else {
+          if (minutes > 0) {
+            minutes--;
+            seconds = 59;
+          } else {
+            if (hours > 0) {
+              hours--;
+              minutes = 59;
+              seconds = 59;
+            }
+          }
+        }
+        
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      }, 1000);
+    }
+
+    function initNewsletter() {
+      const subscribeBtn = document.getElementById('subscribe-btn');
+      const footerSubscribe = document.getElementById('footer-subscribe');
+      const emailInput = document.getElementById('newsletter-email');
+      const footerEmail = document.getElementById('footer-email');
+      
+      function handleSubscribe(email, btn) {
+        if (!email || !email.includes('@')) {
+          showToast('Please enter a valid email address');
+          return;
+        }
+        showToast('Successfully subscribed to newsletter!');
+        emailInput.value = '';
+        footerEmail.value = '';
+      }
+      
+      subscribeBtn.addEventListener('click', () => handleSubscribe(emailInput.value, subscribeBtn));
+      footerSubscribe.addEventListener('click', () => handleSubscribe(footerEmail.value, footerSubscribe));
+      
+      emailInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleSubscribe(emailInput.value, subscribeBtn);
+      });
+      footerEmail.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleSubscribe(footerEmail.value, footerSubscribe);
+      });
+    }
+
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderCollections();
+      renderCreators();
+      initCountdown();
+      initNewsletter();
+    });
+  </script>
+</body>
+</html>
